@@ -79,3 +79,4 @@ Well done!
 Here is an example of a version of this repository which contains all the modifications that we've done today, so that you can check your work:
 
 <!-- TODO: Add link to completed branch -->
+https://github.com/swicke22/civ-scoop-smiley-in-class/tree/completed
