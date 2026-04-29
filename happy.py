@@ -9,7 +9,6 @@ class Happy(Smiley, Blinkable):
     """
     def __init__(self):
         super().__init__()
-
         self.draw_mouth()
         self.draw_eyes()
 
@@ -28,7 +27,10 @@ class Happy(Smiley, Blinkable):
         """
         eyes = [10, 13, 18, 21]
         for pixel in eyes:
-            self.pixels[pixel] = self.BLANK if wide_open else self.YELLOW
+            # ternary
+            # Python: true_outcome if condition else false_outcome
+            # Elsewhere: condition ? true_outcome : false_outcome
+            self.pixels[pixel] = self.BLANK if wide_open else self.complexion
 
     def blink(self, delay=0.25):
         """

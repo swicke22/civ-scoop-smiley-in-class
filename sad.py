@@ -1,12 +1,14 @@
+import time
 from smiley import Smiley
+from blinkable import Blinkable
 
-
-class Sad(Smiley):
+class Sad(Smiley, Blinkable):
     def __init__(self):
-        super().__init__()
+        super().__init__(complexion=Smiley.BLUE)
 
         self.draw_mouth()
         self.draw_eyes()
+        self.blink()
 
     def draw_mouth(self):
         """
@@ -26,5 +28,25 @@ class Sad(Smiley):
             if wide_open:
                 eyes = self.BLANK
             else:
-                eyes = self.YELLOW
+                eyes = self.complexion
             self.pixels[pixel] = eyes
+
+        eyes = [10, 13, 18, 21]
+        for pixel in eyes:
+            # ternary
+            # Python: true_outcome if condition else false_outcome
+            # Elsewhere: condition ? true_outcome : false_outcome
+            self.pixels[pixel] = self.BLANK if wide_open else self.complexion
+
+
+    def blink(self, delay=0.25):
+        """
+       Blinks the smiley's eyes once
+        
+        :param delay: Delay between blinks (in seconds)
+        """
+        self.draw_eyes(wide_open=False)
+        self.show()
+        time.sleep(delay)
+        self.draw_eyes(wide_open=True)
+        self.show()
